@@ -1,12 +1,12 @@
 # Database configuration
 
-mongo = "mongodb://127.0.0.1:27117/wildduck"
+mongo = "mongodb://mongo:27017/wildduck"
 gridfs = "attachments"
 users = "users"
 sender = "zonemta"
 
 # Redis connection information
 [redis]
-host = "localhost"
+host = "redis"
 port = 6379
 db = 3

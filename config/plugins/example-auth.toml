@@ -1,5 +1,5 @@
 ["example-auth"]
-enabled=false
+enabled=true
 #enabled="receiver"
 # only check authentication for interfaces with following names
 interfaces=["feeder"]

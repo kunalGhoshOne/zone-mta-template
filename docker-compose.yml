@@ -1,0 +1,38 @@
+version: "3.0"
+services:
+  zonemta: 
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: zonemta_latest
+    container_name: zonemta
+    environment:
+      - LOGIN_API=http://192.168.62.101:3000/auth/login
+      - LOGIN_METHOD=POST
+    volumes:
+       - ./config:/app/config
+    ports:
+      - 587:587
+      - 2525:2525
+    depends_on:
+      - redis
+      - mongo
+
+  mongo:
+    image: mongo:latest
+    container_name: mongo
+    volumes:
+      - /opt/server/database/mongo:/data/db
+  redis:
+    container_name: redis
+    image:  redis
+
+  api:
+    image: node:20
+    ports:
+      - 3000:3000
+    working_dir: /app
+    volumes:
+      - ./api:/app
+    command: ["npm", "start"]
+  
